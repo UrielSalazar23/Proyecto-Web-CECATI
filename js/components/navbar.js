@@ -7,7 +7,8 @@ function renderNavbar() {
     ["Especialidades", "especialidades.html"],
     ["Cursos", "cursos.html"],
     ["Cultura", "index.html#cultura"],
-    ["Contacto", "index.html#contacto"]
+    ["Contacto", "index.html#contacto"],
+    ["AdminPage", "administrador.html"]
   ];
   const actual = location.pathname.split("/").pop() || "index.html";
   const items = enlaces.map(([texto, ruta]) => {

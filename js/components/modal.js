@@ -1,29 +1,31 @@
-/* Componente: ventana emergente. Se cierra con ×, "Cancelar" (data-cerrar), clic fuera o Escape */
-let fondoModal = null;
+/* Componente: ventana emergente (modal) */
 
-// contenido puede ser texto HTML o un elemento del DOM
+// Abre el modal. titulo y contenido son texto HTML
 function abrirModal(titulo, contenido) {
-  cerrarModal();
-  fondoModal = document.createElement("div");
-  fondoModal.className = "modal-fondo";
-  fondoModal.innerHTML = `
-    <div class="modal" role="dialog" aria-modal="true" aria-label="${escapar(titulo)}">
-      <button class="modal-cerrar" data-cerrar aria-label="Cerrar">×</button>
-      <h2>${escapar(titulo)}</h2>
-      <div class="modal-cuerpo"></div>
+  cerrarModal(); // por si ya había uno abierto
+  const fondo = document.createElement("div");
+  fondo.id = "modal-fondo";
+  fondo.className = "modal-fondo";
+  fondo.innerHTML = `
+    <div class="modal">
+      <button class="modal-cerrar" aria-label="Cerrar" onclick="cerrarModal()">×</button>
+      <h2>${titulo}</h2>
+      ${contenido}
     </div>`;
-  const cuerpo = fondoModal.querySelector(".modal-cuerpo");
-  if (typeof contenido === "string") cuerpo.innerHTML = contenido; else cuerpo.appendChild(contenido);
-
-  fondoModal.addEventListener("click", e => {
-    if (e.target === fondoModal || e.target.closest("[data-cerrar]")) cerrarModal();
-  });
-  document.body.appendChild(fondoModal);
-  fondoModal.querySelector(".modal-cerrar").focus();
+  // Cerrar al hacer clic en el fondo oscuro (fuera de la ventana)
+  fondo.onclick = function (e) {
+    if (e.target === fondo) cerrarModal();
+  };
+  document.body.appendChild(fondo);
 }
 
+// Cierra el modal si existe
 function cerrarModal() {
-  if (fondoModal) { fondoModal.remove(); fondoModal = null; }
+  const fondo = document.getElementById("modal-fondo");
+  if (fondo) fondo.remove();
 }
 
-document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarModal(); });
+// Cerrar con la tecla Escape
+document.onkeydown = function (e) {
+  if (e.key === "Escape") cerrarModal();
+};

@@ -1,97 +1,143 @@
-/* Panel de administración (DEMOSTRACIÓN): muestra tablas y formularios, pero NO guarda nada.
-   Cada sección define: columnas de la tabla [título, función] y campos del formulario [nombre, etiqueta, tipo]. */
-const secciones = {
-  especialidades: {
-    titulo: "Especialidades",
-    datos: () => especialidades,
-    columnas: [
-      ["Imagen", e => `<img class="miniatura" src="${escapar(e.imagen)}" alt="">`],
-      ["Nombre", e => escapar(e.nombre)],
-      ["Descripción", e => escapar(e.descripcion)],
-      ["Cursos asociados", e => contarCursos(e.id)]
-    ],
-    campos: [["nombre", "Nombre"], ["descripcion", "Descripción", "textarea"], ["imagen", "Imagen (ruta)"]]
-  },
-  cursos: {
-    titulo: "Cursos",
-    datos: () => cursos,
-    columnas: [
-      ["Nombre", c => escapar(c.nombre)],
-      ["Especialidad", c => escapar(buscarEspecialidad(c.especialidadId)?.nombre)],
-      ["Modalidad", c => escapar(c.modalidad)],
-      ["Instructor", c => escapar(c.instructor)],
-      ["Inicio", c => escapar(c.inicio)],
-      ["Duración", c => escapar(c.duracion)],
-      ["Costo", c => escapar(c.costo)]
-    ],
-    campos: [["nombre", "Nombre"], ["especialidadId", "Especialidad", "select"], ["modalidad", "Modalidad"],
-             ["instructor", "Instructor"], ["inicio", "Fecha de inicio"], ["duracion", "Duración"], ["costo", "Costo"],
-             ["imagen", "Imagen (ruta)"], ["aprenderas", "¿Qué aprenderás?", "textarea"], ["realizaras", "¿Qué se realizará?", "textarea"]]
-  },
-  cultura: {
-    titulo: "Actividades culturales",
-    datos: () => actividades,
-    columnas: [
-      ["Imagen", a => `<img class="miniatura" src="${escapar(a.imagen)}" alt="">`],
-      ["Título", a => escapar(a.titulo)],
-      ["Fecha", a => escapar(a.fecha || "Por definir")],
-      ["Descripción", a => escapar(a.descripcion)]
-    ],
-    campos: [["titulo", "Título"], ["fecha", "Fecha"], ["descripcion", "Descripción", "textarea"], ["imagen", "Imagen (ruta)"]]
+/* Panel de administración (DEMOSTRACIÓN): muestra tablas y formularios, pero NO guarda cambios */
+
+// ---------- TABLAS ----------
+
+function mostrarEspecialidades() {
+  let filas = "";
+  for (const e of especialidades) {
+    filas += `
+      <tr>
+        <td><img class="miniatura" src="${e.imagen}" alt=""></td>
+        <td>${e.nombre}</td>
+        <td>${e.descripcion}</td>
+        <td>${contarCursos(e.id)}</td>
+        <td><button class="btn btn-primario" onclick="editarEspecialidad('${e.id}')">Editar</button></td>
+      </tr>`;
   }
-};
-let seccionActual = "especialidades";
-
-// Dibuja las pestañas y la tabla de la sección elegida
-function mostrarSeccion(clave) {
-  seccionActual = clave;
-  const s = secciones[clave];
-  document.getElementById("pestanas").innerHTML = Object.entries(secciones).map(([k, v]) =>
-    `<button class="btn btn-claro ${k === clave ? "activo" : ""}" data-seccion="${k}">${v.titulo}</button>`).join("");
-
-  const encabezado = s.columnas.map(c => `<th>${c[0]}</th>`).join("") + "<th>Acción</th>";
-  const filas = s.datos().map(d =>
-    "<tr>" + s.columnas.map(c => `<td>${c[1](d)}</td>`).join("") +
-    `<td><button class="btn btn-primario" data-editar="${escapar(d.id)}">Editar</button></td></tr>`).join("");
-  document.getElementById("tabla").innerHTML = `<table><thead><tr>${encabezado}</tr></thead><tbody>${filas}</tbody></table>`;
+  document.getElementById("tabla").innerHTML = `
+    <table>
+      <tr><th>Imagen</th><th>Nombre</th><th>Descripción</th><th>Cursos asociados</th><th>Acción</th></tr>
+      ${filas}
+    </table>`;
 }
 
-// Crea un campo del formulario con el valor actual
-function campoFormulario([nombre, etiqueta, tipo], valor) {
-  let control;
-  if (tipo === "textarea") control = `<textarea name="${nombre}" rows="3">${escapar(valor)}</textarea>`;
-  else if (tipo === "select") control = `<select name="${nombre}">${especialidades.map(e =>
-    `<option value="${e.id}" ${e.id === valor ? "selected" : ""}>${escapar(e.nombre)}</option>`).join("")}</select>`;
-  else control = `<input name="${nombre}" value="${escapar(valor)}">`;
-  return `<label>${etiqueta}${control}</label>`;
+function mostrarCursos() {
+  let filas = "";
+  for (const c of cursos) {
+    const especialidad = buscarEspecialidad(c.especialidadId);
+    filas += `
+      <tr>
+        <td>${c.nombre}</td>
+        <td>${especialidad.nombre}</td>
+        <td>${c.modalidad}</td>
+        <td>${c.instructor}</td>
+        <td>${c.inicio}</td>
+        <td>${c.duracion}</td>
+        <td>${c.costo}</td>
+        <td><button class="btn btn-primario" onclick="editarCurso('${c.id}')">Editar</button></td>
+      </tr>`;
+  }
+  document.getElementById("tabla").innerHTML = `
+    <table>
+      <tr><th>Nombre</th><th>Especialidad</th><th>Modalidad</th><th>Instructor</th>
+          <th>Inicio</th><th>Duración</th><th>Costo</th><th>Acción</th></tr>
+      ${filas}
+    </table>`;
 }
 
-// Abre el modal de edición (solo visual)
-function abrirEdicion(id) {
-  const s = secciones[seccionActual];
-  const item = s.datos().find(d => d.id === id);
-  const form = document.createElement("form");
-  form.className = "formulario";
-  form.innerHTML = s.campos.map(c => campoFormulario(c, item[c[0]])).join("") + `
-    <div class="botones">
-      <button type="button" class="btn btn-claro" data-cerrar>Cancelar</button>
-      <button type="submit" class="btn btn-primario">Guardar cambios</button>
-    </div>
-    <p class="mensaje" role="status"></p>`;
-  // Guardar NO modifica los datos: solo informa
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    form.querySelector(".mensaje").textContent = "Esta función estará disponible en una versión futura. No se guardó ningún cambio.";
-  });
-  abrirModal("Editar: " + (item.nombre || item.titulo), form);
+function mostrarCultura() {
+  let filas = "";
+  for (const a of actividades) {
+    filas += `
+      <tr>
+        <td><img class="miniatura" src="${a.imagen}" alt=""></td>
+        <td>${a.titulo}</td>
+        <td>${a.fecha || "Por definir"}</td>
+        <td>${a.descripcion}</td>
+        <td><button class="btn btn-primario" onclick="editarActividad('${a.id}')">Editar</button></td>
+      </tr>`;
+  }
+  document.getElementById("tabla").innerHTML = `
+    <table>
+      <tr><th>Imagen</th><th>Título</th><th>Fecha</th><th>Descripción</th><th>Acción</th></tr>
+      ${filas}
+    </table>`;
 }
 
-document.getElementById("pestanas").addEventListener("click", e => {
-  const b = e.target.closest("[data-seccion]");
-  if (b) mostrarSeccion(b.dataset.seccion);
-});
-document.getElementById("tabla").addEventListener("click", e => {
-  const b = e.target.closest("[data-editar]");
-  if (b) abrirEdicion(b.dataset.editar);
-});
-mostrarSeccion(seccionActual);
+// ---------- FORMULARIOS DE EDICIÓN ----------
+
+function editarEspecialidad(id) {
+  const e = especialidades.find(x => x.id === id);
+  abrirFormulario("Editar: " + e.nombre,
+    campo("Nombre", e.nombre) +
+    campoGrande("Descripción", e.descripcion) +
+    campo("Imagen (ruta)", e.imagen));
+}
+
+function editarCurso(id) {
+  const c = cursos.find(x => x.id === id);
+  abrirFormulario("Editar: " + c.nombre,
+    campo("Nombre", c.nombre) +
+    selectEspecialidades(c.especialidadId) +
+    campo("Modalidad", c.modalidad) +
+    campo("Instructor", c.instructor) +
+    campo("Fecha de inicio", c.inicio) +
+    campo("Duración", c.duracion) +
+    campo("Costo", c.costo) +
+    campoGrande("¿Qué aprenderás?", c.aprenderas) +
+    campoGrande("¿Qué se realizará?", c.realizaras));
+}
+
+function editarActividad(id) {
+  const a = actividades.find(x => x.id === id);
+  abrirFormulario("Editar: " + a.titulo,
+    campo("Título", a.titulo) +
+    campo("Fecha", a.fecha) +
+    campoGrande("Descripción", a.descripcion) +
+    campo("Imagen (ruta)", a.imagen));
+}
+
+// ---------- AYUDAS PARA ARMAR FORMULARIOS ----------
+
+// Campo de una línea
+function campo(etiqueta, valor) {
+  return `<label>${etiqueta}<input value="${valor}"></label>`;
+}
+
+// Campo de varias líneas
+function campoGrande(etiqueta, valor) {
+  return `<label>${etiqueta}<textarea rows="3">${valor}</textarea></label>`;
+}
+
+// Lista desplegable con las especialidades (marca la actual)
+function selectEspecialidades(idActual) {
+  let opciones = "";
+  for (const e of especialidades) {
+    const seleccionada = e.id === idActual ? "selected" : "";
+    opciones += `<option ${seleccionada}>${e.nombre}</option>`;
+  }
+  return `<label>Especialidad<select>${opciones}</select></label>`;
+}
+
+// Abre el modal con el formulario y los botones
+function abrirFormulario(titulo, camposHTML) {
+  abrirModal(titulo, `
+    <form class="formulario" onsubmit="return guardarDemo()">
+      ${camposHTML}
+      <div class="botones">
+        <button type="button" class="btn btn-claro" onclick="cerrarModal()">Cancelar</button>
+        <button type="submit" class="btn btn-primario">Guardar cambios</button>
+      </div>
+      <p class="mensaje" id="mensaje-demo"></p>
+    </form>`);
+}
+
+// "Guardar" solo muestra un aviso, no cambia ningún dato
+function guardarDemo() {
+  document.getElementById("mensaje-demo").textContent =
+    "Esta función estará disponible en una versión futura. No se guardó ningún cambio.";
+  return false; // evita que la página se recargue
+}
+
+// Al abrir la página se muestra la primera tabla
+mostrarEspecialidades();

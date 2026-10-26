@@ -9,6 +9,12 @@ function renderFooter() {
         <p>Correo: ${institucion.correo}</p>
         <div class="redes">${redes}</div>
       </div>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="especialidades.html">Especialidades</a></li>
+        <li><a href="cursos.html">Cursos</a></li>
+        <li><a href="administrador.html">Administrador</a></li>
+      </ul>
     </div>`;
 }
 renderFooter();
