@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CECATI 59 | Inicio</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/inicio.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header id="navbar"></header>
+  <main>
+    <section class="contenedor seccion" id="conocenos">
+      <h1>CECATI 59</h1>
+      <div class="bloque">
+        <h2>Conócenos</h2>
+        <!-- TEXTO PROVISIONAL: reemplazar con la descripción oficial -->
+        <p>Centro de Capacitación para el Trabajo Industrial (CECATI), parte de la Secretaría de Educación Pública. Aquí podrás conocer nuestras especialidades, cursos y actividades culturales. <em>(Texto provisional.)</em></p>
+      </div>
+    </section>
+
+    <section class="contenedor seccion" id="oferta">
+      <h2>Oferta educativa</h2>
+      <p>Consulta las especialidades y los cursos que ofrece el plantel.</p>
+      <a class="btn btn-primario" href="cursos.html">Ver cursos</a>
+    </section>
+
+    <section class="contenedor seccion" id="cultura">
+      <h2>Cultura</h2>
+      <div class="rejilla" id="lista-cultura"></div>
+    </section>
+
+    <section class="contenedor seccion" id="contacto">
+      <h2>Contacto</h2>
+      <div class="contacto">
+        <ul class="lista-contacto" id="datos-contacto"></ul>
+        <!-- Espacio reservado para integrar un mapa en una versión futura -->
+        <div class="mapa-provisional">Mapa (por integrar)</div>
+      </div>
+    </section>
+  </main>
+  <footer id="footer"></footer>
+  <script src="js/data/datos-demo.js"></script>
+  <script src="js/components/navbar.js"></script>
+  <script src="js/components/footer.js"></script>
+  <script src="js/components/card.js"></script>
+  <script src="js/components/modal.js"></script>
+  <script src="js/pages/inicio.js"></script>
+</body>
+</html>
