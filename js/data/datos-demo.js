@@ -1,8 +1,6 @@
-/* Datos de demostración. ÚNICA fuente de datos del sitio:
-   las páginas públicas y el panel de administración leen de aquí.
-   Los valores "Por definir" son provisionales, NO son información oficial. */
+
 const PENDIENTE = "Por definir";
-const IMG = "assets/images/placeholder.svg"; // imagen provisional (no es oficial)
+const IMG = "assets/images/placeholder.svg";
 
 const institucion = {
   nombre: "CECATI 59",
@@ -27,8 +25,10 @@ const especialidades = [
 
 /* Cursos: cada uno guarda SOLO el id de su especialidad (especialidadId) */
 function nuevoCurso(id, especialidadId, nombre) {
-  return { id, especialidadId, nombre, modalidad: PENDIENTE, instructor: PENDIENTE, inicio: PENDIENTE,
-           duracion: PENDIENTE, costo: PENDIENTE, imagen: IMG, aprenderas: "", realizaras: "" };
+  return {
+    id, especialidadId, nombre, modalidad: PENDIENTE, instructor: PENDIENTE, inicio: PENDIENTE,
+    duracion: PENDIENTE, costo: PENDIENTE, imagen: IMG, aprenderas: "", realizaras: ""
+  };
 }
 const cursos = [
   nuevoCurso("cur-01", "esp-enfermeria", "Curso de ejemplo 1 (Enfermería)"),

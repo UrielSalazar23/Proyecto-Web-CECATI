@@ -1,6 +1,3 @@
-/* Componente: tarjetas. Cada función "tarjeta" devuelve el HTML de una tarjeta
-   y cada función "pintar" las coloca dentro de su contenedor. */
-
 // ---------- ESPECIALIDADES ----------
 function tarjetaEspecialidad(e) {
   return `
