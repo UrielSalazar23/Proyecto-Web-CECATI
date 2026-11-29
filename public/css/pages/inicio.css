@@ -1,0 +1,8 @@
+/* Estilos exclusivos de la página de inicio */
+.bloque { background: var(--gris); border-left: 5px solid var(--rojo); border-radius: 8px; padding: 1.25rem; }
+.bloque p { max-width: 70ch; }
+#oferta p { margin-bottom: 1rem; }
+.contacto { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+.lista-contacto { list-style: none; padding: 0; display: grid; gap: .6rem; }
+.mapa-provisional { display: flex; align-items: center; justify-content: center; min-height: 220px;
+  background: var(--gris); border: 2px dashed var(--borde); border-radius: 10px; color: #666; }

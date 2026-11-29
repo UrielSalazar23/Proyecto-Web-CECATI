@@ -1,0 +1,82 @@
+/* Estilos del Panel de administración y pantalla de acceso (apoyados en base.css y components.css) */
+.barra-admin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--gris);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: .85rem 1.1rem;
+  margin-bottom: 1.25rem;
+}
+
+.encabezado-tabla {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+
+.acciones-fila {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+
+.btn-peligro {
+  background: #b91c1c;
+  color: #fff;
+}
+.btn-peligro:hover {
+  background: #881313;
+}
+
+.alerta {
+  padding: .75rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+.alerta-exito {
+  background: #ecfdf5;
+  border-left: 4px solid #15803d;
+  color: #14532d;
+}
+.alerta-error {
+  background: #fef2f2;
+  border-left: 4px solid #b91c1c;
+  color: #7f1d1d;
+}
+
+.lista-errores {
+  margin: .75rem 0 0;
+  padding: .65rem .9rem .65rem 1.8rem;
+  background: #fef2f2;
+  border-left: 4px solid #b91c1c;
+  border-radius: 6px;
+  color: #7f1d1d;
+  font-size: .9rem;
+}
+
+.contenedor-login {
+  max-width: 440px;
+  margin: 1rem auto;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 1.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.vista-previa-actual {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .5rem;
+  font-size: .85rem;
+  color: #555;
+}
