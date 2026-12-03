@@ -1,4 +1,4 @@
-/* Base: variables, reseteo, tipografía y botones (átomos) */
+/* Base: variables, reseteo, tipografía y botones */
 :root {
   --guinda: #5b1230;
   --rojo: #8a1f3d;
@@ -7,18 +7,78 @@
   --borde: #dcdce2;
   --texto: #222;
 }
-* { box-sizing: border-box; margin: 0; }
-body { font-family: Roboto, "Segoe UI", Arial, sans-serif; color: var(--texto); line-height: 1.5; background: #fff; }
-img { max-width: 100%; display: block; }
-h1, h2, h3 { color: var(--guinda); line-height: 1.2; }
-h1 { font-size: 2rem; margin-bottom: 1rem; }
-h2 { font-size: 1.5rem; margin-bottom: .75rem; }
-a { color: var(--rojo); }
-:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
 
-.btn { display: inline-block; padding: .55rem 1.1rem; border-radius: 6px; border: 1px solid transparent;
-  font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; transition: background .2s; }
-.btn-primario { background: var(--rojo); color: #fff; }
-.btn-primario:hover { background: var(--guinda); }
-.btn-claro { background: #fff; color: var(--rojo); border-color: var(--rojo); }
-.btn-claro:hover { background: var(--gris); }
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  line-height: 1.5;
+  background: #fff;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--guinda);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: .75rem;
+}
+
+a {
+  color: var(--rojo);
+}
+
+:focus-visible {
+  outline: 3px solid var(--naranja);
+  outline-offset: 2px;
+}
+
+.btn {
+  display: inline-block;
+  padding: .55rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: background .2s;
+}
+
+.btn-primario {
+  background: var(--rojo);
+  color: #fff;
+}
+
+.btn-primario:hover {
+  background: var(--guinda);
+}
+
+.btn-claro {
+  background: #fff;
+  color: var(--rojo);
+  border-color: var(--rojo);
+}
+
+.btn-claro:hover {
+  background: var(--gris);
+}
